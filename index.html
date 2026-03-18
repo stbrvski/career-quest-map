@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Design Engineer">
+<meta name="theme-color" content="#080810">
+<title>Design Engineer · EU Path</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080810;
+    --bg2: #0d0d1a;
+    --bg3: #12121f;
+    --border: #1e1e35;
+    --border2: #2a2a45;
+    --text: #c8c8e0;
+    --text2: #7070a0;
+    --text3: #404060;
+    --cyan: #00d4ff;
+    --gold: #ffb800;
+    --orange: #ff6b35;
+    --purple: #9b59b6;
+    --green: #2ecc71;
+    --red: #ff4444;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+  }
+
+  /* Grid bg */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.025) 1px, transparent 1px);
+    background-size: 36px 36px;
+    pointer-events: none;
+  }
+
+  /* Noise overlay */
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  #app {
+    position: relative; z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding-bottom: calc(80px + var(--safe-bottom));
+  }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(8,8,16,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: calc(var(--safe-top) + 12px) 20px 12px;
+  }
+
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .app-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 3px;
+    color: #fff;
+    text-transform: uppercase;
+  }
+
+  .app-subtitle {
+    font-size: 9px;
+    color: var(--cyan);
+    letter-spacing: 4px;
+    margin-top: 2px;
+    opacity: 0.7;
+  }
+
+  .xp-badge {
+    font-size: 11px;
+    color: var(--cyan);
+    border: 1px solid rgba(0,212,255,0.3);
+    padding: 4px 10px;
+    border-radius: 2px;
+    background: rgba(0,212,255,0.06);
+    letter-spacing: 1px;
+  }
+
+  /* ── HERO / CHARACTER ── */
+  .hero {
+    margin: 16px;
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 6px;
+    background: rgba(0,212,255,0.03);
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-top {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
+  }
+
+  .avatar {
+    width: 52px; height: 52px;
+    border: 1px solid rgba(0,212,255,0.4);
+    border-radius: 4px;
+    background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(0,212,255,0.2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    animation: avatarGlow 3s ease-in-out infinite;
+  }
+
+  @keyframes avatarGlow {
+    0%,100% { box-shadow: 0 0 10px rgba(0,212,255,0.2); }
+    50% { box-shadow: 0 0 24px rgba(0,212,255,0.5); }
+  }
+
+  .hero-info { flex: 1; }
+
+  .level-label {
+    font-size: 9px; color: var(--cyan); letter-spacing: 3px; margin-bottom: 3px;
+  }
+
+  .level-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 17px; color: #fff;
+    line-height: 1.1;
+  }
+
+  .level-sub {
+    font-size: 9px; color: var(--text3); margin-top: 3px; letter-spacing: 1px;
+  }
+
+  /* Overall progress bar */
+  .progress-wrap { margin-bottom: 14px; }
+
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 9px; color: var(--text3); letter-spacing: 2px;
+    margin-bottom: 5px;
+  }
+
+  .progress-track {
+    height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .progress-fill {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, var(--cyan), #0088bb);
+    transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
+    position: relative; overflow: hidden;
+  }
+
+  .progress-fill::after {
+    content: '';
+    position: absolute; top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s ease-in-out infinite;
+  }
+
+  @keyframes shimmer { to { left: 100%; } }
+
+  /* Stats grid */
+  .stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  }
+
+  .stat-item { }
+
+  .stat-label {
+    font-size: 8px; color: var(--text3); letter-spacing: 2px; margin-bottom: 3px;
+  }
+
+  .stat-row {
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .stat-track {
+    flex: 1; height: 3px; background: var(--bg3); border-radius: 2px; overflow: hidden;
+  }
+
+  .stat-fill {
+    height: 100%; border-radius: 2px;
+    transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .stat-val {
+    font-size: 9px; width: 24px; text-align: right; letter-spacing: 1px;
+  }
+
+  /* ── ACT SECTIONS ── */
+  .acts { padding: 0 16px; }
+
+  .act { margin-bottom: 10px; }
+
+  .act-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--bg2);
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    -webkit-user-select: none;
+    position: relative; overflow: hidden;
+  }
+
+  .act-header::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 5px 0 0 5px;
+    transition: background 0.2s;
+  }
+
+  .act-header.open { border-color: var(--act-color, var(--cyan)); }
+  .act-header.open::before { background: var(--act-color, var(--cyan)); }
+
+  .act-num {
+    width: 30px; height: 30px; flex-shrink: 0;
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 13px;
+    border: 1px solid;
+  }
+
+  .act-text { flex: 1; min-width: 0; }
+
+  .act-name {
+    font-size: 11px; font-weight: 700; color: #ddd;
+    letter-spacing: 0.5px; line-height: 1.3;
+  }
+
+  .act-sub {
+    font-size: 9px; color: var(--text3); margin-top: 2px; letter-spacing: 0.5px;
+  }
+
+  .act-progress { text-align: right; flex-shrink: 0; }
+
+  .act-count { font-size: 11px; margin-bottom: 4px; }
+
+  .act-bar {
+    width: 50px; height: 3px; background: var(--bg3); border-radius: 2px; overflow: hidden;
+  }
+
+  .act-bar-fill {
+    height: 100%; border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .act-chevron {
+    font-size: 10px; color: var(--text3); flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .act-header.open .act-chevron { transform: rotate(180deg); }
+
+  /* Quest list */
+  .quest-list {
+    margin-top: 2px;
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 5px 5px;
+    overflow: hidden;
+    display: none;
+  }
+
+  .quest-list.open { display: block; }
+
+  .quest-item {
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    background: rgba(13,13,26,0.8);
+    transition: background 0.15s;
+  }
+
+  .quest-item:last-child { border-bottom: none; }
+  .quest-item.done { background: rgba(0,0,0,0.2); }
+
+  .quest-item.locked { opacity: 0.35; }
+
+  .quest-main {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .quest-item.locked .quest-main { cursor: default; }
+
+  /* Timeline dot */
+  .quest-dot {
+    width: 10px; height: 10px; flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border2);
+    background: var(--bg);
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .quest-dot.done {
+    border-color: var(--act-color);
+    background: var(--act-color);
+    box-shadow: 0 0 8px var(--act-color-alpha, rgba(0,212,255,0.4));
+  }
+
+  .quest-dot.active {
+    border-color: var(--act-color);
+    animation: dotPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes dotPulse {
+    0%,100% { box-shadow: 0 0 0 0 var(--act-color-alpha, rgba(0,212,255,0.4)); }
+    50% { box-shadow: 0 0 0 5px transparent; }
+  }
+
+  .quest-content { flex: 1; min-width: 0; }
+
+  .quest-type {
+    font-size: 8px; letter-spacing: 1.5px; margin-bottom: 2px; opacity: 0.8;
+  }
+
+  .quest-title {
+    font-size: 12px; font-weight: 700; color: #ddd;
+    line-height: 1.3;
+    transition: color 0.2s;
+  }
+
+  .quest-item.done .quest-title {
+    color: var(--text3);
+    text-decoration: line-through;
+    text-decoration-color: var(--text3);
+  }
+
+  .quest-id {
+    font-size: 9px; color: var(--text3); margin-bottom: 1px;
+  }
+
+  /* Complete button */
+  .complete-btn {
+    width: 32px; height: 32px; flex-shrink: 0;
+    border-radius: 4px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--text3);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .complete-btn:active { transform: scale(0.9); }
+  .complete-btn.done {
+    border-color: var(--act-color);
+    background: rgba(0,0,0,0.3);
+    color: var(--act-color);
+  }
+
+  .lock-icon { font-size: 12px; color: var(--text3); flex-shrink: 0; }
+
+  /* Quest detail expand */
+  .quest-detail {
+    padding: 0 14px 12px 36px;
+    font-size: 11px; color: var(--text2);
+    line-height: 1.7;
+    display: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .quest-detail.open { display: block; animation: slideDown 0.15s ease; }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .quest-time {
+    margin-top: 6px;
+    font-size: 9px; color: var(--text3); letter-spacing: 1px;
+  }
+
+  /* ── BOTTOM NAV ── */
+  .bottomnav {
+    position: fixed;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%; max-width: 480px;
+    background: rgba(8,8,16,0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    padding-bottom: var(--safe-bottom);
+    z-index: 50;
+  }
+
+  .nav-btn {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 10px 0;
+    border: none; background: transparent;
+    color: var(--text3);
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    transition: color 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .nav-btn.active { color: var(--cyan); }
+  .nav-btn span:first-child { font-size: 18px; margin-bottom: 2px; }
+  .nav-btn span:last-child { font-size: 8px; letter-spacing: 1px; }
+
+  /* ── SCREENS ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* Stats screen */
+  .stats-screen {
+    padding: 16px;
+  }
+
+  .screen-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 18px; color: #fff;
+    letter-spacing: 2px; margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .screen-sub {
+    font-size: 9px; color: var(--text3); letter-spacing: 3px; margin-bottom: 20px;
+  }
+
+  .stat-card {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 16px;
+    background: var(--bg2);
+    margin-bottom: 10px;
+  }
+
+  .stat-card-label {
+    font-size: 9px; color: var(--text3); letter-spacing: 3px; margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .big-stat {
+    display: flex; align-items: baseline; gap: 6px;
+  }
+
+  .big-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 40px; line-height: 1;
+  }
+
+  .big-unit {
+    font-size: 11px; color: var(--text2);
+  }
+
+  .act-summary {
+    margin-top: 12px;
+  }
+
+  .act-summary-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .act-summary-row:last-child { border-bottom: none; }
+
+  .act-dot-sm {
+    width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  }
+
+  .act-summary-name { flex: 1; font-size: 10px; color: var(--text2); }
+
+  .act-summary-count { font-size: 10px; }
+
+  .act-summary-bar {
+    width: 60px; height: 3px; background: var(--bg3); border-radius: 2px; overflow: hidden;
+  }
+
+  .act-summary-fill {
+    height: 100%; border-radius: 2px; transition: width 0.6s ease;
+  }
+
+  /* Info screen */
+  .info-screen { padding: 16px; }
+
+  .info-block {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 16px;
+    background: var(--bg2);
+    margin-bottom: 10px;
+  }
+
+  .info-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 12px; color: var(--cyan);
+    letter-spacing: 2px; margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .info-block p {
+    font-size: 11px; color: var(--text2); line-height: 1.8; margin-bottom: 6px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 9px; letter-spacing: 1px;
+    padding: 2px 8px; border-radius: 2px;
+    border: 1px solid; margin: 2px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,212,255,0.15);
+    border: 1px solid rgba(0,212,255,0.4);
+    color: var(--cyan);
+    padding: 8px 20px; border-radius: 4px;
+    font-size: 11px; letter-spacing: 2px;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+  }
+
+  .toast.show { opacity: 1; }
+
+  /* Celebration */
+  .celebrate {
+    position: fixed; inset: 0; z-index: 99;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 40%, rgba(0,212,255,0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .celebrate.show { opacity: 1; }
+
+  @keyframes fadeAway {
+    0% { opacity: 1; }
+    70% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* Install banner */
+  .install-banner {
+    margin: 16px;
+    border: 1px solid rgba(255,184,0,0.3);
+    border-radius: 5px;
+    background: rgba(255,184,0,0.05);
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .install-banner-icon { font-size: 20px; flex-shrink: 0; }
+
+  .install-banner-text { flex: 1; }
+
+  .install-banner-title {
+    font-size: 11px; font-weight: 700; color: var(--gold); margin-bottom: 2px;
+  }
+
+  .install-banner-sub {
+    font-size: 9px; color: var(--text3); line-height: 1.5;
+  }
+
+  .install-banner-close {
+    background: none; border: none; color: var(--text3);
+    font-size: 16px; cursor: pointer; padding: 0; flex-shrink: 0;
+    -webkit-appearance: none;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  /* Active quest highlight */
+  .quest-item.next-up .quest-main {
+    background: rgba(0,212,255,0.03);
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="app-title">Design Engineer</div>
+        <div class="app-subtitle">EU PATH · CAREER QUEST MAP</div>
+      </div>
+      <div class="xp-badge" id="xp-badge">LVL 1</div>
+    </div>
+  </div>
+
+  <!-- SCREEN: MAP -->
+  <div class="screen active" id="screen-map">
+
+    <!-- Install banner (iOS) -->
+    <div class="install-banner" id="install-banner">
+      <div class="install-banner-icon">📲</div>
+      <div class="install-banner-text">
+        <div class="install-banner-title">УСТАНОВИТЬ НА IPHONE</div>
+        <div class="install-banner-sub">Safari → Поделиться → «На экран Домой»<br>Работает офлайн, прогресс сохраняется</div>
+      </div>
+      <button class="install-banner-close" onclick="dismissBanner()">✕</button>
+    </div>
+
+    <!-- Hero card -->
+    <div class="hero">
+      <div class="hero-top">
+        <div class="avatar">⚡</div>
+        <div class="hero-info">
+          <div class="level-label" id="level-label">УРОВЕНЬ 1</div>
+          <div class="level-title" id="level-title">Новичок</div>
+          <div class="level-sub" id="level-sub">0 / 26 квестов завершено</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>ОБЩИЙ ПРОГРЕСС</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-label">НАВЫК</div>
+          <div class="stat-row">
+            <div class="stat-track"><div class="stat-fill" id="stat-skill" style="width:5%;background:var(--cyan)"></div></div>
+            <span class="stat-val" id="stat-skill-val" style="color:var(--cyan)">5</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">ФОКУС</div>
+          <div class="stat-row">
+            <div class="stat-track"><div class="stat-fill" id="stat-focus" style="width:10%;background:var(--gold)"></div></div>
+            <span class="stat-val" id="stat-focus-val" style="color:var(--gold)">10</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">СТРАТЕГИЯ</div>
+          <div class="stat-row">
+            <div class="stat-track"><div class="stat-fill" id="stat-strategy" style="width:8%;background:var(--orange)"></div></div>
+            <span class="stat-val" id="stat-strategy-val" style="color:var(--orange)">8</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">УВЕРЕННОСТЬ</div>
+          <div class="stat-row">
+            <div class="stat-track"><div class="stat-fill" id="stat-conf" style="width:3%;background:var(--green)"></div></div>
+            <span class="stat-val" id="stat-conf-val" style="color:var(--green)">3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT LIST -->
+    <div class="acts" id="acts-container"></div>
+
+  </div>
+
+  <!-- SCREEN: STATS -->
+  <div class="screen" id="screen-stats">
+    <div class="stats-screen">
+      <div class="screen-title">Статистика</div>
+      <div class="screen-sub">ТВОЙ ПРОГРЕСС · ДЕТАЛЬНО</div>
+
+      <div class="stat-card">
+        <div class="stat-card-label">Завершено квестов</div>
+        <div class="big-stat">
+          <div class="big-num" id="stats-done" style="color:var(--cyan)">0</div>
+          <div class="big-unit">/ 26</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-label">Текущий уровень</div>
+        <div class="big-stat">
+          <div class="big-num" id="stats-level" style="color:var(--gold)">1</div>
+          <div class="big-unit" id="stats-level-title">— Новичок</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-card-label">Прогресс по актам</div>
+        <div class="act-summary" id="act-summary"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCREEN: INFO -->
+  <div class="screen" id="screen-info">
+    <div class="info-screen">
+      <div class="screen-title">О маршруте</div>
+      <div class="screen-sub">DESIGN ENGINEER · EU MARKET</div>
+
+      <div class="info-block">
+        <h3>🎯 Цель</h3>
+        <p>Переход в профессию <strong style="color:#fff">SolidWorks CAD / Design Engineer</strong> с выходом на европейский рынок — UK и Польша.</p>
+        <p>Удалённо как contractor, затем возможна релокация.</p>
+      </div>
+
+      <div class="info-block">
+        <h3>⚡ Твой стек сейчас</h3>
+        <p>
+          <span class="tag" style="color:var(--cyan);border-color:rgba(0,212,255,0.3)">AutoCAD 7+ лет</span>
+          <span class="tag" style="color:var(--gold);border-color:rgba(255,184,0,0.3)">SolidWorks — start</span>
+          <span class="tag" style="color:var(--green);border-color:rgba(46,204,113,0.3)">3D моделирование</span>
+          <span class="tag" style="color:var(--orange);border-color:rgba(255,107,53,0.3)">Лазерный станок</span>
+          <span class="tag" style="color:var(--purple);border-color:rgba(155,89,182,0.3)">Графический дизайн</span>
+        </p>
+      </div>
+
+      <div class="info-block">
+        <h3>🗺️ 5 актов</h3>
+        <p><strong style="color:var(--cyan)">АКТ I</strong> — Перекладка инструмента (нед. 1–4)</p>
+        <p><strong style="color:var(--gold)">АКТ II</strong> — Сборки и документация (нед. 5–8)</p>
+        <p><strong style="color:var(--orange)">АКТ III</strong> — Специализация (нед. 9–12)</p>
+        <p><strong style="color:var(--purple)">АКТ IV</strong> — Артефакты / Портфолио (нед. 11–16)</p>
+        <p><strong style="color:var(--green)">АКТ V</strong> — Выход на рынок (нед. 15–20)</p>
+      </div>
+
+      <div class="info-block">
+        <h3>📱 Как пользоваться</h3>
+        <p>Квесты открываются последовательно — следующий разблокируется после завершения предыдущего.</p>
+        <p>Нажми на квест чтобы увидеть детали. Кнопка <strong style="color:#fff">○</strong> справа — отметить выполненным.</p>
+        <p>Прогресс сохраняется автоматически на устройстве.</p>
+      </div>
+
+      <div class="info-block">
+        <h3>🔄 Сброс прогресса</h3>
+        <p style="color:var(--text3)">Сбрасывает все выполненные квесты. Необратимо.</p>
+        <button onclick="resetProgress()" style="
+          margin-top: 8px;
+          background: rgba(255,68,68,0.1);
+          border: 1px solid rgba(255,68,68,0.3);
+          color: var(--red);
+          padding: 8px 16px;
+          border-radius: 3px;
+          font-family: 'Space Mono', monospace;
+          font-size: 10px; letter-spacing: 2px;
+          cursor: pointer;
+          -webkit-appearance: none;
+        ">СБРОСИТЬ ПРОГРЕСС</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottomnav">
+  <button class="nav-btn active" id="nav-map" onclick="switchScreen('map')">
+    <span>🗺️</span><span>КАРТА</span>
+  </button>
+  <button class="nav-btn" id="nav-stats" onclick="switchScreen('stats')">
+    <span>📊</span><span>СТАТЫ</span>
+  </button>
+  <button class="nav-btn" id="nav-info" onclick="switchScreen('info')">
+    <span>ℹ️</span><span>ИНФО</span>
+  </button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+<div class="celebrate" id="celebrate"></div>
+
+<script>
+// ── DATA ──
+const ACTS = [
+  {
+    title: "АКТ I — ПЕРЕКЛАДКА ИНСТРУМЕНТА",
+    sub: "Нед. 1–4 · AutoCAD-мышление → SolidWorks",
+    color: "#00d4ff",
+    colorAlpha: "rgba(0,212,255,0.3)",
+    quests: [
+      { id:1, type:"⚙️ ПОДГОТОВКА", title:"Рабочая станция инженера", desc:"MMGS, ISO-стандарт, шаблоны Part/Assembly/Drawing, структура папок SW_Design_Engineer/", time:"30–40 мин" },
+      { id:2, type:"✏️ ОСНОВНОЙ",  title:"Sketch Mastery", desc:"Fully Defined Sketch, Relations (coincident, parallel, symmetric), Smart Dimension. Главная ловушка AutoCAD-людей в SW.", time:"60–90 мин" },
+      { id:3, type:"🧱 ОСНОВНОЙ",  title:"Part I: Базовые фичи", desc:"Extrude, Cut, Fillet, Chamfer. Фокус — чистое дерево построения, логичная история фичей.", time:"60–90 мин" },
+      { id:4, type:"🧱 ОСНОВНОЙ",  title:"Part II: Сложные формы", desc:"Revolve, Sweep, Loft. Patterns (Linear/Circular), Mirror. Multibody parts.", time:"90 мин" },
+      { id:5, type:"🧠 ОСНОВНОЙ",  title:"Part III: Параметрика", desc:"Global Variables, Equations, Design Intent. Configurations, Design Tables (Excel). Один файл = много вариантов.", time:"90 мин" },
+      { id:6, type:"🟣 РЕФЛЕКСИЯ", title:"Осознание: дерево vs слои", desc:"Чем SolidWorks Feature Tree отличается от AutoCAD-логики. Почему порядок фичей важен.", time:"20 мин" },
+    ]
+  },
+  {
+    title: "АКТ II — СБОРКИ И ДОКУМЕНТАЦИЯ",
+    sub: "Нед. 5–8 · Уметь передать модель в производство",
+    color: "#ffb800",
+    colorAlpha: "rgba(255,184,0,0.3)",
+    quests: [
+      { id:7,  type:"🧩 ОСНОВНОЙ",  title:"Assembly I: Базовые сборки", desc:"Mates: coincident, concentric, distance, angle. Субсборки, логика структуры. Без overdefined mates.", time:"60–90 мин" },
+      { id:8,  type:"🧩 ОСНОВНОЙ",  title:"Assembly II: Движение и проверка", desc:"Interference Detection, Collision Detection, простая анимация открывания/движения механизма.", time:"60 мин" },
+      { id:9,  type:"📄 ОСНОВНОЙ",  title:"Drawings: Чертежи по ISO", desc:"Standard views, Section views, Detail views. Dimensioning по ISO, Tolerances, Hole Callouts. По чертежу должны реально изготовить.", time:"90 мин" },
+      { id:10, type:"📋 ОСНОВНОЙ",  title:"BOM и спецификации EU", desc:"Item No, Part Number, Description, Qty, Material/Grade, Process, Finish, Supplier. UK-уровень оформления.", time:"60 мин" },
+      { id:11, type:"🏭 ОСНОВНОЙ",  title:"DFM Basics", desc:"Толщины стенок, радиусы под фрезу, острые внутренние углы, технологичность, доступность инструмента. Стоимость = геометрия + процесс.", time:"60 мин" },
+      { id:12, type:"🟣 РЕФЛЕКСИЯ", title:"Осознание: европейский производственник", desc:"Как читает чертёж человек на заводе в UK / Польше. Что он видит первым. Почему BOM = центр проекта.", time:"20 мин" },
+    ]
+  },
+  {
+    title: "АКТ III — СПЕЦИАЛИЗАЦИЯ",
+    sub: "Нед. 9–12 · Выбрать нишу и углубиться",
+    color: "#ff6b35",
+    colorAlpha: "rgba(255,107,53,0.3)",
+    quests: [
+      { id:13, type:"🔧 СПЕЦИАЛИЗАЦИЯ", title:"Sheet Metal", desc:"Base Flange, Edge Flange, Bend Radius, K-factor, Unfold/Flat Pattern. Экспорт DXF под ЧПУ. Избегать острых углов и микрофланцев.", time:"90 мин" },
+      { id:14, type:"🔧 СПЕЦИАЛИЗАЦИЯ", title:"Weldments & Frames", desc:"Structural Members, Cut List, профили из сортамента. Рамные конструкции под сварку.", time:"90 мин" },
+      { id:15, type:"📏 ОСНОВНОЙ",      title:"GD&T базово", desc:"Общие vs критические допуски. Посадки H7/h6 — понимать логику. ISO 2768. Плоскостность, соосность, параллельность. Каждый жёсткий допуск = деньги.", time:"60 мин" },
+      { id:16, type:"🟣 РЕФЛЕКСИЯ",     title:"Осознание: DFM + стоимость", desc:"Как упрощение геометрии снижает цену детали на 20–40%. Количество операций, отход материала, серийность.", time:"30 мин" },
+    ]
+  },
+  {
+    title: "АКТ IV — АРТЕФАКТЫ",
+    sub: "Нед. 11–16 · Портфолио, которое говорит само",
+    color: "#9b59b6",
+    colorAlpha: "rgba(155,89,182,0.3)",
+    quests: [
+      { id:17, type:"🛠️ ПОРТФОЛИО", title:"Проект #1: Деталь", desc:"Part + Drawing + BOM. Параметрическая логика, производственные материалы. Мини-кейс: что и почему смоделировал именно так.", time:"3–4 часа" },
+      { id:18, type:"🛠️ ПОРТФОЛИО", title:"Проект #2: Сборка с механизмом", desc:"Assembly с движущимися частями, exploded view, анимация. Показать структуру дерева и логику mates.", time:"4–6 часов" },
+      { id:19, type:"🛠️ ПОРТФОЛИО", title:"Проект #3: Sheet Metal / Рама", desc:"Корпус из листового металла или сварная рама. Flat pattern, DXF под ЧПУ. Доказать DFM-мышление.", time:"4–6 часов" },
+      { id:20, type:"🌍 ПОРТФОЛИО", title:"Оформление портфолио EN", desc:"PDF (10–20 стр) + Notion. Обложка, профиль, 3 проекта-кейса на английском. Каждый кейс: изометрия + техническая логика + материалы.", time:"3–4 часа" },
+    ]
+  },
+  {
+    title: "АКТ V — ВЫХОД НА РЫНОК",
+    sub: "Нед. 15–20 · Оффер или первый контракт",
+    color: "#2ecc71",
+    colorAlpha: "rgba(46,204,113,0.3)",
+    quests: [
+      { id:21, type:"📄 КАРЬЕРА", title:"CV под UK / Польша", desc:"Design Engineer, EU-формат, ATS-friendly. Available as independent contractor. AutoCAD 7+ лет выносить вперёд.", time:"2–3 часа" },
+      { id:22, type:"✉️ КАРЬЕРА", title:"Cover Letter шаблон", desc:"Под конкретную вакансию. Без воды, инженерным языком. Фокус: ценность для компании, не «хочу работать у вас».", time:"1–2 часа" },
+      { id:23, type:"🔗 КАРЬЕРА", title:"LinkedIn EU-формат", desc:"Headline: SolidWorks CAD Designer | Mechanical Design | EU Remote. About, Skills, Projects под европейский рынок.", time:"2 часа" },
+      { id:24, type:"🎯 КАРЬЕРА", title:"Target list: компании", desc:"UK: cv-library.co.uk, jobsite.co.uk, LinkedIn. Польша: pracuj.pl. Специализированные: WeWorkRemotely, RemoteOK, Otta.", time:"2 часа" },
+      { id:25, type:"🎤 КАРЬЕРА", title:"Техническое интервью", desc:"Кейсы по DFM, чертежам, сборкам. Вопрос «а если изменить размер?». Практика объяснений на английском.", time:"3–4 часа" },
+      { id:26, type:"🏆 ENDGAME",  title:"🏁 Первый оффер / контракт", desc:"Финальный босс. Contractor-формат через Deel / Remote.com. UK или Польша. Удалённо — старт. Потом релокация.", time:"—" },
+    ]
+  }
+];
+
+const LEVELS = [
+  { min:0,  max:2,  level:1, title:"Новичок" },
+  { min:3,  max:5,  level:2, title:"Инициирован" },
+  { min:6,  max:9,  level:3, title:"Практикант" },
+  { min:10, max:15, level:4, title:"Специалист" },
+  { min:16, max:19, level:5, title:"Инженер" },
+  { min:20, max:23, level:6, title:"Профи" },
+  { min:24, max:25, level:7, title:"Эксперт" },
+  { min:26, max:26, level:8, title:"Design Engineer EU ✦" },
+];
+
+// ── STATE ──
+let completed = new Set(JSON.parse(localStorage.getItem('cq_completed') || '[]'));
+let openActs = new Set([0]);
+let openQuests = new Set();
+
+function save() {
+  localStorage.setItem('cq_completed', JSON.stringify([...completed]));
+}
+
+function getLevelInfo(n) {
+  return LEVELS.find(l => n >= l.min && n <= l.max) || LEVELS[LEVELS.length - 1];
+}
+
+function computeStats(n) {
+  const total = 26;
+  const p = n / total;
+  return {
+    skill: Math.round(5 + p * 85),
+    focus: Math.round(10 + p * 75),
+    strategy: Math.round(8 + p * 80),
+    confidence: Math.round(3 + p * 90),
+  };
+}
+
+function isUnlocked(id) {
+  if (id === 1) return true;
+  return completed.has(id - 1);
+}
+
+// ── RENDER ──
+function renderAll() {
+  const n = completed.size;
+  const total = 26;
+  const pct = Math.round((n / total) * 100);
+  const lvl = getLevelInfo(n);
+  const stats = computeStats(n);
+
+  // Hero
+  document.getElementById('level-label').textContent = `УРОВЕНЬ ${lvl.level}`;
+  document.getElementById('level-title').textContent = lvl.title;
+  document.getElementById('level-sub').textContent = `${n} / ${total} квестов завершено`;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('xp-badge').textContent = `LVL ${lvl.level}`;
+
+  // Stats bars
+  const setStatBar = (id, val, max=100) => {
+    document.getElementById('stat-'+id).style.width = (val/max*100) + '%';
+    document.getElementById('stat-'+id+'-val').textContent = val;
+  };
+  setStatBar('skill', stats.skill);
+  setStatBar('focus', stats.focus);
+  setStatBar('strategy', stats.strategy);
+  setStatBar('conf', stats.confidence);
+
+  // Acts
+  renderActs();
+
+  // Stats screen
+  document.getElementById('stats-done').textContent = n;
+  document.getElementById('stats-level').textContent = lvl.level;
+  document.getElementById('stats-level-title').textContent = `— ${lvl.title}`;
+  renderActSummary();
+}
+
+function renderActs() {
+  const container = document.getElementById('acts-container');
+  container.innerHTML = '';
+
+  ACTS.forEach((act, actIdx) => {
+    const actDone = act.quests.filter(q => completed.has(q.id)).length;
+    const actPct = Math.round((actDone / act.quests.length) * 100);
+    const isOpen = openActs.has(actIdx);
+
+    const actEl = document.createElement('div');
+    actEl.className = 'act';
+
+    const header = document.createElement('div');
+    header.className = 'act-header' + (isOpen ? ' open' : '');
+    header.style.setProperty('--act-color', act.color);
+    header.innerHTML = `
+      <div class="act-num" style="color:${act.color};border-color:${act.colorAlpha};background:${act.color}18">${actIdx+1}</div>
+      <div class="act-text">
+        <div class="act-name">${act.title}</div>
+        <div class="act-sub">${act.sub}</div>
+      </div>
+      <div class="act-progress">
+        <div class="act-count" style="color:${act.color}">${actDone}/${act.quests.length}</div>
+        <div class="act-bar"><div class="act-bar-fill" style="width:${actPct}%;background:${act.color}"></div></div>
+      </div>
+      <div class="act-chevron">▼</div>
+    `;
+    header.addEventListener('click', () => {
+      openActs.has(actIdx) ? openActs.delete(actIdx) : openActs.add(actIdx);
+      renderActs();
+    });
+
+    const questList = document.createElement('div');
+    questList.className = 'quest-list' + (isOpen ? ' open' : '');
+
+    act.quests.forEach((q, qIdx) => {
+      const done = completed.has(q.id);
+      const unlocked = isUnlocked(q.id);
+      const isExpanded = openQuests.has(q.id);
+      const isNextUp = !done && unlocked && !completed.has(q.id - 1 || 0) && qIdx === act.quests.findIndex(x => !completed.has(x.id));
+
+      const item = document.createElement('div');
+      item.className = 'quest-item' + (done ? ' done' : '') + (!unlocked ? ' locked' : '') + (isNextUp ? ' next-up' : '');
+      item.style.setProperty('--act-color', act.color);
+      item.style.setProperty('--act-color-alpha', act.colorAlpha);
+
+      item.innerHTML = `
+        <div class="quest-main">
+          <div class="quest-dot ${done ? 'done' : (unlocked && isNextUp ? 'active' : '')}"></div>
+          <div class="quest-content">
+            <div class="quest-id" style="color:${act.color}66">КВЕСТ ${q.id}</div>
+            <div class="quest-type" style="color:${act.color}">${q.type}</div>
+            <div class="quest-title">${q.title}</div>
+          </div>
+          ${unlocked
+            ? `<button class="complete-btn ${done ? 'done' : ''}" style="${done ? `--act-color:${act.color};border-color:${act.color};color:${act.color}` : ''}" data-id="${q.id}">${done ? '✓' : '○'}</button>`
+            : `<div class="lock-icon">🔒</div>`
+          }
+        </div>
+        ${unlocked ? `<div class="quest-detail ${isExpanded ? 'open' : ''}">
+          ${q.desc}
+          <div class="quest-time">⏱ ${q.time}</div>
+        </div>` : ''}
+      `;
+
+      // Toggle detail on main click
+      if (unlocked) {
+        item.querySelector('.quest-main').addEventListener('click', (e) => {
+          if (e.target.classList.contains('complete-btn')) return;
+          openQuests.has(q.id) ? openQuests.delete(q.id) : openQuests.add(q.id);
+          renderActs();
+        });
+
+        // Complete button
+        item.querySelector('.complete-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleQuest(q.id, act.title);
+        });
+      }
+
+      questList.appendChild(item);
+    });
+
+    actEl.appendChild(header);
+    actEl.appendChild(questList);
+    container.appendChild(actEl);
+  });
+}
+
+function renderActSummary() {
+  const container = document.getElementById('act-summary');
+  container.innerHTML = '';
+  ACTS.forEach((act, i) => {
+    const done = act.quests.filter(q => completed.has(q.id)).length;
+    const pct = Math.round(done / act.quests.length * 100);
+    const row = document.createElement('div');
+    row.className = 'act-summary-row';
+    row.innerHTML = `
+      <div class="act-dot-sm" style="background:${act.color}"></div>
+      <div class="act-summary-name">АКТ ${i+1}</div>
+      <div class="act-summary-count" style="color:${act.color}">${done}/${act.quests.length}</div>
+      <div class="act-summary-bar"><div class="act-summary-fill" style="width:${pct}%;background:${act.color}"></div></div>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function toggleQuest(id, actTitle) {
+  const wasDone = completed.has(id);
+  if (wasDone) {
+    completed.delete(id);
+  } else {
+    completed.add(id);
+    showCelebration(id);
+  }
+  save();
+  renderAll();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function showCelebration(id) {
+  const cel = document.getElementById('celebrate');
+  cel.classList.add('show');
+  setTimeout(() => cel.classList.remove('show'), 1500);
+
+  const prevLevel = getLevelInfo(completed.size - 1);
+  const newLevel = getLevelInfo(completed.size);
+  if (newLevel.level > prevLevel.level) {
+    showToast(`⚡ УРОВЕНЬ ${newLevel.level} — ${newLevel.title}`);
+  } else {
+    showToast(`✓ КВЕСТ ${id} ВЫПОЛНЕН`);
+  }
+}
+
+function switchScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.getElementById('nav-' + name).classList.add('active');
+  if (name === 'stats') renderActSummary();
+}
+
+function dismissBanner() {
+  document.getElementById('install-banner').style.display = 'none';
+  localStorage.setItem('cq_banner_dismissed', '1');
+}
+
+function resetProgress() {
+  if (confirm('Сбросить весь прогресс? Это необратимо.')) {
+    completed.clear();
+    save();
+    renderAll();
+    showToast('ПРОГРЕСС СБРОШЕН');
+  }
+}
+
+// Hide banner if already dismissed or not on iOS
+if (localStorage.getItem('cq_banner_dismissed') || !(/iphone|ipad|ipod/i.test(navigator.userAgent))) {
+  const b = document.getElementById('install-banner');
+  if (b) b.style.display = 'none';
+}
+
+// ── INIT ──
+renderAll();
+</script>
+
+<!-- Service Worker registration -->
+<script>
+if ('serviceWorker' in navigator) {
+  const swCode = `
+const CACHE = 'cq-v1';
+const ASSETS = [location.href];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
+});
+self.addEventListener('fetch', e => {
+  e.respondWith(
+    caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match(e.request)))
+  );
+});
+  `;
+  const blob = new Blob([swCode], { type: 'application/javascript' });
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).catch(() => {});
+}
+</script>
+
+</body>
+</html>
